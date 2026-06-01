@@ -6,7 +6,15 @@
  * authentication helpers, and common utility functions.
  */
 
-const API_BASE = '/api';
+// If the frontend is served from a different host (e.g. GitHub.dev preview),
+// use an absolute backend URL so API calls reach the local server. When the
+// app is served from the same origin as the backend, keep using the relative
+// `/api` base.
+const API_BASE = (function() {
+  const host = window.location.hostname;
+  const isLocal = host === 'localhost' || host === '127.0.0.1';
+  return isLocal ? '/api' : 'http://localhost:3000/api';
+})();
 
 // ────────────────────────────────────────────────────────────
 // Core API Request Function
@@ -31,8 +39,11 @@ async function apiRequest(endpoint, options = {}) {
   const defaultHeaders = isFormData ? {} : { 'Content-Type': 'application/json' };
 
   // Merge headers
+  // Use 'same-origin' when calling a relative API on the same host. If the
+  // API_BASE is absolute (cross-origin), use 'include' so cookies are sent.
+  const isCrossOrigin = API_BASE.startsWith('http');
   const config = {
-    credentials: 'same-origin', // send session cookies
+    credentials: isCrossOrigin ? 'include' : 'same-origin', // send session cookies
     ...options,
     headers: {
       ...defaultHeaders,

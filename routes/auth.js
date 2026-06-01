@@ -1,21 +1,38 @@
 const express = require('express');
 const router = express.Router();
-const bcrypt = require('bcrypt');
+const bcrypt = require('bcryptjs');
 const { pool } = require('../config/db');
 const { isAuthenticated } = require('../middleware/auth');
 
 // POST /register
 router.post('/register', async (req, res) => {
   try {
-    const {
+    let {
       name, email, password, role,
       department, designation, research_interests,
       year, skills, bio
     } = req.body;
 
+    // Basic normalization
+    name = name && String(name).trim();
+    email = email && String(email).trim().toLowerCase();
+    password = password && String(password);
+    role = role && String(role).trim();
+
     // Validate required fields
     if (!name || !email || !password || !role) {
       return res.status(400).json({ success: false, message: 'Name, email, password, and role are required' });
+    }
+
+    // Basic email format check
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      return res.status(400).json({ success: false, message: 'Invalid email format' });
+    }
+
+    // Password policy (min length)
+    if (password.length < 6) {
+      return res.status(400).json({ success: false, message: 'Password must be at least 6 characters' });
     }
 
     // Don't allow registering as admin
@@ -28,7 +45,7 @@ router.post('/register', async (req, res) => {
       return res.status(400).json({ success: false, message: 'Role must be faculty or student' });
     }
 
-    // Check if email already exists
+    // Check if email already exists (normalize email for comparison)
     const [existing] = await pool.query('SELECT id FROM users WHERE email = ?', [email]);
     if (existing.length > 0) {
       return res.status(409).json({ success: false, message: 'Email already registered' });
@@ -72,13 +89,15 @@ router.post('/register', async (req, res) => {
 // POST /login
 router.post('/login', async (req, res) => {
   try {
-    const { email, password } = req.body;
+    let { email, password } = req.body;
+    email = email && String(email).trim().toLowerCase();
+    password = password && String(password);
 
     if (!email || !password) {
       return res.status(400).json({ success: false, message: 'Email and password are required' });
     }
 
-    // Find user by email
+    // Find user by normalized email
     const [users] = await pool.query('SELECT * FROM users WHERE email = ?', [email]);
     if (users.length === 0) {
       return res.status(401).json({ success: false, message: 'Invalid email or password' });
