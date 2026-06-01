@@ -6,15 +6,11 @@
  * authentication helpers, and common utility functions.
  */
 
-// If the frontend is served from a different host (e.g. GitHub.dev preview),
-// use an absolute backend URL so API calls reach the local server. When the
-// app is served from the same origin as the backend, keep using the relative
-// `/api` base.
-const API_BASE = (function() {
-  const host = window.location.hostname;
-  const isLocal = host === 'localhost' || host === '127.0.0.1';
-  return isLocal ? '/api' : 'http://localhost:3000/api';
-})();
+// Use a relative API base so requests go to the current origin. This works
+// for localhost and for hosted previews that proxy to the local server
+// (e.g. GitHub Codespaces / app.github.dev). Avoid absolute http://localhost
+// which will be blocked as mixed-content when the page is served over HTTPS.
+const API_BASE = '/api';
 
 // ────────────────────────────────────────────────────────────
 // Core API Request Function
@@ -39,11 +35,11 @@ async function apiRequest(endpoint, options = {}) {
   const defaultHeaders = isFormData ? {} : { 'Content-Type': 'application/json' };
 
   // Merge headers
-  // Use 'same-origin' when calling a relative API on the same host. If the
-  // API_BASE is absolute (cross-origin), use 'include' so cookies are sent.
-  const isCrossOrigin = API_BASE.startsWith('http');
+  // Always include credentials so session cookies are sent in both same-origin
+  // and proxied preview environments. The server must opt-in with
+  // Access-Control-Allow-Credentials for cross-origin requests.
   const config = {
-    credentials: isCrossOrigin ? 'include' : 'same-origin', // send session cookies
+    credentials: 'include',
     ...options,
     headers: {
       ...defaultHeaders,

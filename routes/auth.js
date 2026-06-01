@@ -3,6 +3,7 @@ const router = express.Router();
 const bcrypt = require('bcryptjs');
 const { pool } = require('../config/db');
 const { isAuthenticated } = require('../middleware/auth');
+const { sanitizeString, isValidEmail, isValidPassword } = require('../utils/validation');
 
 // POST /register
 router.post('/register', async (req, res) => {
@@ -13,26 +14,31 @@ router.post('/register', async (req, res) => {
       year, skills, bio
     } = req.body;
 
-    // Basic normalization
-    name = name && String(name).trim();
-    email = email && String(email).trim().toLowerCase();
-    password = password && String(password);
-    role = role && String(role).trim();
+    // Sanitize inputs
+    name = sanitizeString(name, 100);
+    email = sanitizeString(email, 254);
+    password = password ? String(password) : null;
+    role = sanitizeString(role, 20);
+    department = sanitizeString(department, 100);
+    designation = sanitizeString(designation, 100);
+    research_interests = sanitizeString(research_interests, 1000);
+    year = sanitizeString(year, 10);
+    skills = sanitizeString(skills, 500);
+    bio = sanitizeString(bio, 1000);
 
     // Validate required fields
     if (!name || !email || !password || !role) {
       return res.status(400).json({ success: false, message: 'Name, email, password, and role are required' });
     }
 
-    // Basic email format check
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email)) {
+    // Email format and length
+    if (!isValidEmail(email)) {
       return res.status(400).json({ success: false, message: 'Invalid email format' });
     }
 
-    // Password policy (min length)
-    if (password.length < 6) {
-      return res.status(400).json({ success: false, message: 'Password must be at least 6 characters' });
+    // Password policy
+    if (!isValidPassword(password)) {
+      return res.status(400).json({ success: false, message: 'Password must be at least 8 characters and include letters and numbers' });
     }
 
     // Don't allow registering as admin

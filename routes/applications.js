@@ -2,12 +2,30 @@ const express = require('express');
 const router = express.Router();
 const multer = require('multer');
 const path = require('path');
+const crypto = require('crypto');
+const fs = require('fs');
+const { sanitizeString, toInteger } = require('../utils/validation');
 const { pool } = require('../config/db');
 const { isAuthenticated, authorize } = require('../middleware/auth');
 
-// Multer configuration for resume uploads
+// Ensure uploads directory exists
+const uploadsDir = path.join(process.cwd(), 'uploads');
+if (!fs.existsSync(uploadsDir)) fs.mkdirSync(uploadsDir, { recursive: true });
+
+// Multer configuration for resume uploads with safe filenames
+const storage = multer.diskStorage({
+  destination: function (req, file, cb) {
+    cb(null, uploadsDir);
+  },
+  filename: function (req, file, cb) {
+    const ext = path.extname(file.originalname).toLowerCase();
+    const safeName = `${Date.now()}-${crypto.randomUUID()}${ext}`;
+    cb(null, safeName);
+  }
+});
+
 const upload = multer({
-  dest: 'uploads/',
+  storage,
   limits: { fileSize: 5 * 1024 * 1024 }, // 5MB
   fileFilter: (req, file, cb) => {
     const allowedTypes = [
@@ -26,8 +44,11 @@ const upload = multer({
 // POST / - Student only. Apply to a project.
 router.post('/', isAuthenticated, authorize('student'), upload.single('resume'), async (req, res) => {
   try {
-    const { project_id, sop } = req.body;
+    let { project_id, sop } = req.body;
     const studentId = req.session.user.id;
+
+    project_id = toInteger(project_id);
+    sop = sanitizeString(sop, 2000);
 
     if (!project_id || !sop) {
       return res.status(400).json({ success: false, message: 'Project ID and SOP are required' });
@@ -71,7 +92,7 @@ router.post('/', isAuthenticated, authorize('student'), upload.single('resume'),
     }
 
     // Get resume path if uploaded
-    const resumePath = req.file ? req.file.path : null;
+    const resumePath = req.file ? path.relative(process.cwd(), req.file.path) : null;
 
     // Insert application
     const [result] = await pool.query(

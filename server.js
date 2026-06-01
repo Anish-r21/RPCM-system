@@ -12,6 +12,8 @@ const express = require('express');
 const session = require('express-session');
 const MySQLStore = require('express-mysql-session')(session);
 const cors = require('cors');
+const helmet = require('helmet');
+const rateLimit = require('express-rate-limit');
 const path = require('path');
 const fs = require('fs');
 
@@ -36,11 +38,27 @@ if (!fs.existsSync(uploadsDir)) {
 // Core Middleware
 // ---------------------------------------------------------------------------
 
+// Security headers
+app.use(helmet());
+
+// Basic rate limiter to mitigate brute-force and abuse (adjust as needed)
+const apiLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  max: process.env.RATE_LIMIT_MAX ? parseInt(process.env.RATE_LIMIT_MAX, 10) : 200,
+  standardHeaders: true,
+  legacyHeaders: false
+});
+app.use('/api/', apiLimiter);
+
 // Enable CORS for cross-origin requests (frontend ↔ backend)
-app.use(cors({
-  origin: true,           // Reflect the requesting origin
-  credentials: true       // Allow cookies / session credentials
-}));
+// CORS: allow requests from configured origin or reflect origin for dev
+const corsOptions = {
+  origin: process.env.CORS_ORIGIN ? process.env.CORS_ORIGIN.split(',') : true,
+  credentials: true,
+  allowedHeaders: ['Content-Type', 'Authorization'],
+  methods: ['GET','POST','PUT','PATCH','DELETE','OPTIONS']
+};
+app.use(cors(corsOptions));
 
 // Parse incoming JSON and URL-encoded payloads
 app.use(express.json({ limit: '10mb' }));
@@ -60,6 +78,11 @@ const sessionStore = new MySQLStore({
   createDatabaseTable: true,       // auto-create sessions table
 });
 
+// Trust first proxy when deployed behind a reverse proxy (e.g., Heroku, Render)
+if (process.env.TRUST_PROXY === '1' || process.env.NODE_ENV === 'production') {
+  app.set('trust proxy', 1);
+}
+
 app.use(session({
   secret: process.env.SESSION_SECRET || 'fallback_secret_key',
   store: sessionStore,
@@ -67,8 +90,9 @@ app.use(session({
   saveUninitialized: false,
   cookie: {
     maxAge: 24 * 60 * 60 * 1000, // 24 hours
-    httpOnly: true,               // Prevent client-side JS access
-    secure: false                 // Set to true behind HTTPS in production
+    httpOnly: true,
+    secure: process.env.NODE_ENV === 'production',
+    sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax'
   }
 }));
 
