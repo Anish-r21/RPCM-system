@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+  <!-- SEO Meta Tags -->
+  <title>RPCMS - Sign In | Research Project Collaboration & Management System</title>
+  <meta name="description" content="Sign in to RPCMS — the all-in-one platform for managing research projects, tracking milestones, and collaborating with faculty and students.">
+  <meta name="keywords" content="research, project management, collaboration, faculty, student, RPCMS, milestones, tracking">
+  <meta name="author" content="RPCMS Team">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="RPCMS - Research Project Collaboration & Management System">
+  <meta property="og:description" content="Streamline your research workflow with RPCMS. Manage projects, track progress, and collaborate seamlessly.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="/">
+
+  <!-- Theme Color -->
+  <meta name="theme-color" content="#0a0a1a">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='16' cy='16' r='14' fill='url(%23g)'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='white' font-size='14' font-weight='bold' font-family='sans-serif'%3ER%3C/text%3E%3C/svg%3E">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <div class="auth-layout">
+
+    <!-- Left Hero Section -->
+    <div class="auth-hero">
+      <!-- Floating Shapes -->
+      <div class="floating-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+        <div class="shape shape-4"></div>
+        <div class="shape shape-5"></div>
+      </div>
+
+      <!-- Hero Content -->
+      <div class="hero-content">
+        <h1>RPCMS</h1>
+        <p class="tagline">Research Project Collaboration &amp; Management System</p>
+        <p class="hero-description">
+          A unified platform designed to streamline research project workflows — from proposal submission and team formation to milestone tracking and final deliverables.
+        </p>
+
+        <div class="hero-features">
+          <!-- Feature 1: Project Management -->
+          <div class="hero-feature">
+            <div class="hero-feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+              </svg>
+            </div>
+            <div>
+              <h4>Project Management</h4>
+              <p>Create, organize, and manage research projects with structured milestones and deliverables.</p>
+            </div>
+          </div>
+
+          <!-- Feature 2: Collaboration -->
+          <div class="hero-feature">
+            <div class="hero-feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+            </div>
+            <div>
+              <h4>Team Collaboration</h4>
+              <p>Connect faculty mentors with students. Apply to projects, form teams, and collaborate in real-time.</p>
+            </div>
+          </div>
+
+          <!-- Feature 3: Progress Tracking -->
+          <div class="hero-feature">
+            <div class="hero-feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="20" x2="18" y2="10"/>
+                <line x1="12" y1="20" x2="12" y2="4"/>
+                <line x1="6" y1="20" x2="6" y2="14"/>
+              </svg>
+            </div>
+            <div>
+              <h4>Progress Tracking</h4>
+              <p>Monitor milestones, track completion rates, and generate insightful reports on project health.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Form Section -->
+    <div class="auth-form-section">
+      <div class="auth-card">
+        <h2>Welcome Back</h2>
+        <p class="subtitle">Sign in to continue to your dashboard</p>
+
+        <form id="loginForm" novalidate>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              class="input"
+              placeholder="Enter your email"
+              required
+              autocomplete="email"
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              class="input"
+              placeholder="Enter your password"
+              required
+              autocomplete="current-password"
+            >
+          </div>
+
+          <button type="submit" id="loginBtn" class="btn btn-primary btn-lg w-full mt-2">
+            Sign In
+          </button>
+        </form>
+
+        <div class="auth-footer">
+          <p>Don't have an account? <a href="/register.html" class="auth-link">Create one</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+
+</body>
+</html>

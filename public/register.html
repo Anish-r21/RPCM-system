@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+  <!-- SEO Meta Tags -->
+  <title>RPCMS - Register | Create Your Research Account</title>
+  <meta name="description" content="Create your RPCMS account to start managing research projects, collaborating with teams, and tracking milestones.">
+  <meta name="keywords" content="register, sign up, research, project management, collaboration, faculty, student, RPCMS">
+  <meta name="author" content="RPCMS Team">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Join RPCMS - Research Project Collaboration & Management System">
+  <meta property="og:description" content="Create your account and start your research journey with RPCMS.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="/register.html">
+
+  <!-- Theme Color -->
+  <meta name="theme-color" content="#0a0a1a">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='16' cy='16' r='14' fill='url(%23g)'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='white' font-size='14' font-weight='bold' font-family='sans-serif'%3ER%3C/text%3E%3C/svg%3E">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <div class="auth-layout">
+
+    <!-- Left Hero Section -->
+    <div class="auth-hero">
+      <!-- Floating Shapes -->
+      <div class="floating-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+        <div class="shape shape-4"></div>
+        <div class="shape shape-5"></div>
+      </div>
+
+      <!-- Hero Content -->
+      <div class="hero-content">
+        <h1>Join RPCMS</h1>
+        <p class="tagline">Start your research journey</p>
+        <p class="hero-description">
+          Whether you're a faculty member looking to lead groundbreaking projects or a student eager to contribute — RPCMS provides the tools you need to collaborate, manage, and excel.
+        </p>
+
+        <div class="hero-features">
+          <!-- Feature 1 -->
+          <div class="hero-feature">
+            <div class="hero-feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="12" y1="8" x2="12" y2="16"/>
+                <line x1="8" y1="12" x2="16" y2="12"/>
+              </svg>
+            </div>
+            <div>
+              <h4>Easy Onboarding</h4>
+              <p>Set up your profile in minutes and start exploring active research projects.</p>
+            </div>
+          </div>
+
+          <!-- Feature 2 -->
+          <div class="hero-feature">
+            <div class="hero-feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7"/>
+                <rect x="14" y="3" width="7" height="7"/>
+                <rect x="14" y="14" width="7" height="7"/>
+                <rect x="3" y="14" width="7" height="7"/>
+              </svg>
+            </div>
+            <div>
+              <h4>Role-Based Access</h4>
+              <p>Faculty and students get tailored dashboards and tools for their specific needs.</p>
+            </div>
+          </div>
+
+          <!-- Feature 3 -->
+          <div class="hero-feature">
+            <div class="hero-feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </div>
+            <div>
+              <h4>Secure Platform</h4>
+              <p>Your research data is protected with industry-standard security practices.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Form Section -->
+    <div class="auth-form-section">
+      <div class="auth-card">
+        <h2>Create Account</h2>
+        <p class="subtitle">Fill in your details to get started</p>
+
+        <form id="registerForm" novalidate>
+          <!-- Name -->
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              class="input"
+              placeholder="Enter your full name"
+              required
+              autocomplete="name"
+            >
+          </div>
+
+          <!-- Email -->
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              class="input"
+              placeholder="Enter your email"
+              required
+              autocomplete="email"
+            >
+          </div>
+
+          <!-- Password -->
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              class="input"
+              placeholder="Create a password (min 6 characters)"
+              required
+              minlength="6"
+              autocomplete="new-password"
+            >
+          </div>
+
+          <!-- Confirm Password -->
+          <div class="form-group">
+            <label for="confirmPassword">Confirm Password</label>
+            <input
+              type="password"
+              id="confirmPassword"
+              name="confirmPassword"
+              class="input"
+              placeholder="Confirm your password"
+              required
+              autocomplete="new-password"
+            >
+          </div>
+
+          <!-- Role Toggle -->
+          <div class="form-group">
+            <label>Select Your Role</label>
+            <div class="role-toggle" id="roleToggle">
+              <button type="button" class="role-btn active" data-role="faculty" id="roleFacultyBtn">
+                Faculty
+              </button>
+              <button type="button" class="role-btn" data-role="student" id="roleStudentBtn">
+                Student
+              </button>
+            </div>
+            <input type="hidden" id="role" name="role" value="faculty">
+          </div>
+
+          <!-- Faculty Conditional Fields -->
+          <div class="conditional-fields visible" id="facultyFields">
+            <div class="form-group">
+              <label for="department">Department</label>
+              <select id="department" name="department" class="input">
+                <option value="">Select department</option>
+                <option value="Computer Science">Computer Science</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Mechanical">Mechanical</option>
+                <option value="Civil">Civil</option>
+                <option value="Electrical">Electrical</option>
+                <option value="Information Technology">Information Technology</option>
+                <option value="Biotechnology">Biotechnology</option>
+                <option value="Chemical">Chemical</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="designation">Designation</label>
+              <input
+                type="text"
+                id="designation"
+                name="designation"
+                class="input"
+                placeholder="e.g., Associate Professor"
+              >
+            </div>
+          </div>
+
+          <!-- Student Conditional Fields -->
+          <div class="conditional-fields" id="studentFields">
+            <div class="form-group">
+              <label for="studentDepartment">Department</label>
+              <select id="studentDepartment" name="studentDepartment" class="input">
+                <option value="">Select department</option>
+                <option value="Computer Science">Computer Science</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Mechanical">Mechanical</option>
+                <option value="Civil">Civil</option>
+                <option value="Electrical">Electrical</option>
+                <option value="Information Technology">Information Technology</option>
+                <option value="Biotechnology">Biotechnology</option>
+                <option value="Chemical">Chemical</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="rollNumber">Roll Number</label>
+              <input
+                type="text"
+                id="rollNumber"
+                name="rollNumber"
+                class="input"
+                placeholder="e.g., 21CS001"
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="skills">Skills</label>
+              <input
+                type="text"
+                id="skills"
+                name="skills"
+                class="input"
+                placeholder="e.g., Python, Machine Learning"
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="year">Year of Study</label>
+              <select id="year" name="year" class="input">
+                <option value="">Select year</option>
+                <option value="1">1st Year</option>
+                <option value="2">2nd Year</option>
+                <option value="3">3rd Year</option>
+                <option value="4">4th Year</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Submit -->
+          <button type="submit" id="registerBtn" class="btn btn-primary btn-lg w-full mt-2">
+            Create Account
+          </button>
+        </form>
+
+        <div class="auth-footer">
+          <p>Already have an account? <a href="/index.html" class="auth-link">Sign in</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Inline Role Toggle Script -->
+  <script>
+    (function () {
+      const roleFacultyBtn = document.getElementById('roleFacultyBtn');
+      const roleStudentBtn = document.getElementById('roleStudentBtn');
+      const roleInput = document.getElementById('role');
+      const facultyFields = document.getElementById('facultyFields');
+      const studentFields = document.getElementById('studentFields');
+
+      function setRole(role) {
+        roleInput.value = role;
+
+        // Update button states
+        if (role === 'faculty') {
+          roleFacultyBtn.classList.add('active');
+          roleStudentBtn.classList.remove('active');
+          facultyFields.classList.add('visible');
+          studentFields.classList.remove('visible');
+        } else {
+          roleStudentBtn.classList.add('active');
+          roleFacultyBtn.classList.remove('active');
+          studentFields.classList.add('visible');
+          facultyFields.classList.remove('visible');
+        }
+      }
+
+      roleFacultyBtn.addEventListener('click', function () {
+        setRole('faculty');
+      });
+
+      roleStudentBtn.addEventListener('click', function () {
+        setRole('student');
+      });
+    })();
+  </script>
+
+  <!-- Scripts -->
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+
+</body>
+</html>
